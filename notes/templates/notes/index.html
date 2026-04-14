@@ -1,0 +1,68 @@
+{% extends "notes/base.html" %}
+<!-- Herda toda a estrutura do base.html (appbar, <head>, etc.) -->
+
+{% load static %}
+<!-- Permite usar arquivos estáticos -->
+
+{% block content %}
+<!-- Conteúdo que entra no base.html -->
+
+
+<!-- ================= FORMULÁRIO ================= -->
+<div class="form-card">
+
+  <form method="post">
+    <!-- Envia dados via POST -->
+
+    {% csrf_token %}
+    <!-- Segurança obrigatória do Django -->
+
+    <input
+      class="form-card-title"
+      name="nome"
+      placeholder="Nome"
+    />
+    <!--  no views.py, pegamos: request.POST['titulo'] p salvar no banco de dados -->
+
+    <textarea
+      class="form-card-title"
+      name="preco"
+      placeholder="Preco"
+    ></textarea>
+    <!-- no views.py pegamos:request.POST['detalhes'] p slavar no banco de dados-->
+
+    <input
+      class="form-card-title"
+      name="estoque"
+      placeholder="Estoque"
+    />
+    <!-- no views.py pegamos: request.POST['tag'] para associar ou criar a tag no banco -->
+
+    <button class="btn" type="submit">
+      Salvar
+    </button>
+
+  </form>
+</div>
+
+
+<!-- ================= LISTA DE NOTAS ================= -->
+
+<div class="card-container">
+
+  {% for note in notes %}
+  <!-- itera sobre cada nota da lista-->
+
+  {% include "notes/note.html" %}
+  <!--  renderiza o card de cada nota usando o 
+    template note.html, com a variável note -->
+
+  {% empty %}
+  <p>Nenhuma anotação ainda.</p>
+
+  {% endfor %}
+
+</div>
+
+
+{% endblock %}

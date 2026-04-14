@@ -1,0 +1,24 @@
+{% extends "notes/base.html" %}
+<!-- Herda toda a estrutura do base.html (appbar, <head>, etc.) -->
+
+{% block content %}
+<!-- Conteúdo que entra no base.html -->
+
+<h2>Tags</h2>
+
+<ul>
+  {% for tag in tags %}
+  <!-- Loop nas tags. Tags é a lista de tags, tag é uma tag individual -->
+
+  <li>
+    <a href="/tags/{{ tag.id }}/">{{ tag.name }}</a>
+    <!-- Link para a página de detalhes da tag -->
+  </li>
+
+  {% empty %}
+  <li>Nenhuma tag ainda cadastrada.</li>
+
+  {% endfor %}
+</ul>
+
+{% endblock %}

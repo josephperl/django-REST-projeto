@@ -1,0 +1,40 @@
+{% load static %}
+<!-- Carrega o sistema de arquivos estáticos do Django (para usar CSS, imagens, etc.) -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Get-it</title>
+<!-- Título que aparece na aba do navegador -->
+
+<link rel="stylesheet" href="{% static 'notes/css/getit.css' %}">
+
+</head>
+
+<body>
+
+<div class="appbar">
+    <!-- DIV = uma caixa/contêiner genérico do HTML class="appbar" = nome usado no CSS para estilizar essa div-->
+
+  <img src="{% static 'notes/img/logo-getit.png' %}" alt="Logo">
+  <!-- Logo do site -->
+
+  <a href="/tags/">Tags</a>
+  <!-- Link para a página que lista todas as tags -->
+
+  <a href="/fact/">Fact</a>
+
+
+</div>
+
+{% block content %}
+<!-- Aqui os outros templates (ex: index.html) vão inserir o conteúdo -->
+{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+<!-- Card individual de uma anotação (usado como componente/parcial) (usamos note que é uma nota do db) -->
+<div class="card">
+
+  <a href="/delete/{{ note.id }}" class="delete-btn">🗑️</a>
+  <!-- Link para deletar a nota -->
+
+  <a href="/update/{{ note.id }}" class="edit-btn">✏️</a>
+  <!-- Link para editar a nota -->
+
+  <h3 class="card-title">{{ note.title }}</h3>
+  <!-- Título da anotação -->
+
+  <div class="card-content">
+    <p>{{ note.content }}</p>
+    <!-- Conteúdo da anotação -->
+  </div>
+
+  {% if note.tag %}
+  <!-- Se a nota tiver uma tag, mostra o nome dela -->
+ <span class="card-tag">#{{ note.tag.name|upper }}</span>
+  {% endif %}
+
+</div>
